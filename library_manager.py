@@ -9,4 +9,10 @@ class LibraryManager:
     def search() -> Book[]
     """
 
-    pass
+    def __init__(self, books):
+        self.catalogue = books
+
+    def search(self, title):
+        # Obs! "in" är CASE SENSITIVE, använd regex i riktiga tillämpning
+        results = list(filter(lambda book: title in book.title, self.catalogue))
+        return results
